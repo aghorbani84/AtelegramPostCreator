@@ -664,7 +664,7 @@ function applyI18n(l){
 
 /* ================= helpers ================= */
 const faNum = n => { const v = Number(n); return isNaN(v) ? '۰' : v.toLocaleString(lang==='fa'?'fa-IR':lang); };
-function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 function tgRender(text){
   let h = esc(text);
   h = h.replace(/`([^`\n]+)`/g,'<code>$1</code>');
